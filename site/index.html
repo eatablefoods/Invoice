@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sign in · Invoice desk</title>
+    <link rel="stylesheet" href="/login.css">
+    <script type="module" src="/auth.js"></script>
+  </head>
+  <body>
+    <main class="login-card">
+      <header>
+        <p class="brand">Eatable Foods</p>
+        <h1>Invoice desk</h1>
+      </header>
+      <form id="identity-form" method="post">
+        <fieldset disabled>
+          <legend id="form-heading">Sign in</legend>
+          <label id="email-field">Email
+            <input id="email" type="email" required autocomplete="username" autocapitalize="none" spellcheck="false">
+          </label>
+          <label id="password-field">Password
+            <input id="password" type="password" required autocomplete="current-password">
+          </label>
+          <button id="submit" type="submit">Sign in</button>
+          <div class="links">
+            <button id="forgot" type="button">Forgot password?</button>
+            <button id="register" type="button" hidden>Create account</button>
+            <button id="back" type="button" hidden>Back to sign in</button>
+          </div>
+        </fieldset>
+      </form>
+      <p id="status" role="status" aria-live="polite"></p>
+      <noscript>Enable JavaScript to sign in.</noscript>
+    </main>
+  </body>
+</html>
