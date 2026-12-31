@@ -1,0 +1,8 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+[build]
+  command = "mkdir -p dist && cp site/index.html site/login.css dist/ && esbuild site/auth.mjs --bundle --format=esm --outfile=dist/auth.js"
+  publish = "dist"
+
+[functions.app]
+  included_files = ["Index.html"]
