@@ -1,0 +1,27 @@
+Invoice Desk S7 - test only
+1. Create a separate Apps Script project and two private test spreadsheets. Use a blank database and a copy of the Daily Order spreadsheet with sample data. Do not use live sheet IDs or real customer credentials.
+2. Copy Code.gs, Index.html and Store.html. At the top of Code.gs replace TEST_DATABASE_ID and TEST_DAILY_ORDER_ID with the two test spreadsheet IDs.
+3. Run setup once as the test project owner. Deploy as a new web app for authorized testers only. Open the test deployment and register your test administrator with the setup code from the execution log. Leave the live deployment unchanged.
+4. Optional job test: set the script property INSTALL_TEST_JOBS to yes, run setup as the same owner, then remove the property. Check Triggers and Executions for generateStandingOrders_, sendReturnReminders_ and archiveDailyProduction_. These run on schedule and may write test data. Push delivery requires a separate test STORE_ORIGIN and BRIDGE_SECRET. Never connect the test app to a live notification service.
+5. Test a draft, sent and paid invoice with a staff user. Check protected deletions, duplicate numbers, approved returns, settings, and invalid dates. Wait for Saved before closing. An interrupted connection or forced browser close can still lose an unacknowledged write.
+6. Confirm two sample orders. Check the same delivery date on customer history and kitchen production. Confirm the site code matches across devices. Updates use polling.
+Existing duplicate records are not renumbered. The administrator backup importer trusts existing credit lines. Per-account login limits remain, the shared lockout is removed.
+
+Payments
+Use test sheets only. The customer portals use the supplied payment QR. Verify its payee before use. Do not pay real money during testing. Preview.html is a separate simulation and displays a real QR. Do not pay during testing.
+Customers open Payments, choose Pay, enter the amount paid and 12-digit UPI reference, and submit. Only sent invoices with a customer ID linked to that store appear. Drafts are excluded.
+Admins open Payments Received and verify the bank deposit independently before accepting. Do not also manually record the same payment. Rejection leaves invoices unchanged. Accepted payments apply oldest first using the report date. Customer taps Refresh to see the new balance.
+The payment reports are stored in Data as payClaims. Back up the entire test spreadsheet to retain review history. No payment gateway is connected.
+
+S7 security checks
+Only upload Code.gs (Script), Index.html (HTML) and Store.html (HTML). bcryptjs 3.0.3 is bundled with Code.gs. The license and optional Node test file stay on your computer.
+Use a separate test project. Keep the spreadsheet and script editor private. Anyone with editor access can access authentication material. Do not share recovery codes, project secrets, or setup keys.
+1. Set a unique admin password of at least 14 characters. Existing admins with shorter passwords must upgrade when enrolling. Have each trusted admin complete enrollment before widening deployment access.
+2. Add the displayed key to an authenticator as a time-based account (SHA1, 6 digits, 30 seconds). Save all eight recovery codes privately before continuing. Enter a current code within five minutes. To recover, enter one unused recovery code instead of an authenticator code. If enrollment expires before verification, sign in again and use the newly displayed key and codes.
+3. Check admin sign-in, sign-out, password change and 30-minute inactivity timeout. Admin sign-in is memory-only, and reload requires signing in again. Cached sessions or challenges can expire early. Five failed password attempts slow admin sign-in. Repeated bad verification codes temporarily lock verification.
+4. Test staff, kitchen and store accounts separately. Staff can see payment records but cannot change them, change protected invoice status, delete customers or switch Store access. Customers can still submit payments for admin review.
+5. Test two devices editing the same item. Save on one, then save the older form on the other. Copy unsaved work before reloading after a conflict. Admin bulk restore intentionally replaces records, so use it only on an isolated backup.
+6. Inspect Business Profile > Account > Security log and the SecurityLog sheet. Confirm login, delete and payment entries. Check Production and Payments from the deployed test URL. Local HTML mode does not run the Google backend.
+7. Before any production upgrade, back up the complete spreadsheet, existing code and Script Properties securely. Preserve SECRET, MFA properties and spreadsheet IDs. Passwords migrate on login. Older code cannot verify migrated hashes. A rollback requires matching code, data and properties. Do not point a test deployment at live data. Do not leave older web app deployments active against the same database.
+Local verification uses simulated services. Test real Apps Script performance, permissions, triggers and account recovery before release.
+Store sign-in expires after 30 minutes of inactivity. Previously issued store sessions require a fresh login. Refreshes do not extend sessions. Notification subscriptions remain eligible after inactivity.
